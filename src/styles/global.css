@@ -54,7 +54,15 @@
   --color-primary: #002c48;
   --color-secondary: #00ca69;
   --color-secondary-dark: #004528;
-
+  --color-navy-blue: #001B3D;
+  --color-dark-blue: #002C48;
+  --color-light-blue: #79CEFF;
+  --color-neutral-gray: #D9D9D9;
+  --color-emerald: #12A858;
+  --color-dark-navy-blue: #000024;
+  --color-alice-blue: #E6F0FA;
+  --color-medium-green: #3BAA45;
+  
   --breakpoint-2xl: initial;
 }
 
