@@ -1,9 +1,11 @@
 ---
-import { getImage } from "astro:assets";
 import Navbar from "../components/react/Navbar";
 import Footer from "../components/Footer.astro";
 
-import shareImageSource from "../assets/icon_with_logo.png";
+import shareImage from "../assets/og-image.jpg";
+import bodyFont from "../assets/fonts/MgOpenCosmeticaRegular.woff2?url";
+import displayFont from "../assets/fonts/BMspace.woff2?url";
+import iconsSprite from "../assets/icons.svg?raw";
 
 import "../styles/global.css";
 
@@ -23,12 +25,12 @@ const currentPath = Astro.url.pathname;
 const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
 const canonicalUrl = new URL(currentPath, Astro.site);
 
-const shareImage = await getImage({
-  src: shareImageSource,
-  width: 1200,
-  format: "jpg",
-});
 const shareImageUrl = new URL(shareImage.src, Astro.site);
+
+const sprite = iconsSprite.replace(
+  /^<svg /,
+  '<svg width="0" height="0" aria-hidden="true" focusable="false" ',
+);
 ---
 
 <!doctype html>
@@ -38,11 +40,27 @@ const shareImageUrl = new URL(shareImage.src, Astro.site);
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="light" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#002c48" />
+
+    <link
+      rel="preload"
+      href={bodyFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={displayFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
 
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content="website" />
@@ -50,14 +68,8 @@ const shareImageUrl = new URL(shareImage.src, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={shareImageUrl} />
-    <meta
-      property="og:image:width"
-      content={String(shareImage.attributes.width)}
-    />
-    <meta
-      property="og:image:height"
-      content={String(shareImage.attributes.height)}
-    />
+    <meta property="og:image:width" content={String(shareImage.width)} />
+    <meta property="og:image:height" content={String(shareImage.height)} />
     <meta property="og:image:alt" content={SHARE_IMAGE_ALT} />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -67,9 +79,20 @@ const shareImageUrl = new URL(shareImage.src, Astro.site);
     <meta name="twitter:image:alt" content={SHARE_IMAGE_ALT} />
   </head>
   <body>
+    <a
+      href="#main-content"
+      class="focus:bg-secondary focus:font-bmspace focus:text-dark-navy-blue sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-60 focus:px-4 focus:py-2"
+    >
+      Skip to content
+    </a>
+
+    <Fragment set:html={sprite} />
+
     <Navbar client:load currentPath={currentPath} />
 
-    <slot />
+    <main id="main-content">
+      <slot />
+    </main>
 
     <Footer />
   </body>

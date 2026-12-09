@@ -1,19 +1,18 @@
 ---
 import logo from "../assets/logo.svg?no-inline";
-
 import { NAV_LINKS } from "../lib/values";
 ---
 
 <footer class="bg-primary py-4 text-white lg:py-8">
   <div class="p3d-container flex justify-between gap-24">
     <div class="flex flex-col gap-4">
-      <nav>
+      <nav aria-label="Footer">
         <ul class="flex flex-wrap gap-6 text-lg">
           {
-            NAV_LINKS.map((v) => (
+            NAV_LINKS.map((link) => (
               <li>
-                <a href={v.href} class="hover:underline">
-                  {v.name}
+                <a href={link.href} class="hover:underline">
+                  {link.name}
                 </a>
               </li>
             ))
@@ -28,11 +27,25 @@ import { NAV_LINKS } from "../lib/values";
         go up for sale. Nothing monetary is being sought from it.
       </p>
 
-      <p>Icons by <a href="https://icons8.com/" class="hyperlink">Icons8</a></p>
+      <p>
+        Icons by <a href="https://icons8.com/" class="hyperlink">Icons8</a>
+      </p>
     </div>
 
-    <a href="/" class="hidden self-center py-2 lg:block">
-      <img src={logo} class="h-15 w-auto" />
+    <a
+      href="/"
+      class="hidden self-center py-2 lg:block"
+      aria-label="P3D Project home"
+    >
+      <img
+        src={logo}
+        width="1532"
+        height="543"
+        alt="P3D Project"
+        class="h-15 w-auto"
+        loading="lazy"
+        decoding="async"
+      />
     </a>
   </div>
 </footer>

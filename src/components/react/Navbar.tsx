@@ -1,151 +1,154 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ComponentPropsWithoutRef,
-} from "react";
-
-import Icon from "./Icon";
-
+import { useEffect, useState } from "react";
 import logo from "../../assets/logo.svg?no-inline";
-import { NAV_LINKS } from "../../lib/values";
-import clsx from "clsx";
+import { cn } from "../../lib/cn";
+import { DISCORD_URL, NAV_LINKS } from "../../lib/values";
 
-function DesktopNavItem({
-  href,
-  active = false,
-  children,
-}: ComponentPropsWithoutRef<"li"> & { href: string; active?: boolean }) {
+interface NavbarProps {
+  currentPath: string;
+}
+
+function Icon({ icon, className }: { icon: string; className?: string }) {
   return (
-    <li className="grow">
-      <a
-        href={href}
-        className={`box-content ${active ? "shadow-[inset_0_-7px_0_0]" : "shadow-none"} shadow-secondary hover:text-secondary flex size-full items-center justify-center transition-colors`}
-      >
-        <span>{children}</span>
-      </a>
-    </li>
+    <svg
+      viewBox="0 0 50 50"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <use href={`#${icon}`} />
+    </svg>
   );
 }
 
-function MobileNavItem({
-  href,
-  active = false,
-  children,
-}: ComponentPropsWithoutRef<"li"> & { href: string; active?: boolean }) {
-  return (
-    <li className="grow">
-      <a
-        href={href}
-        className={`box-content ${active ? "shadow-[inset_7px_0_0_0]" : "shadow-none"} shadow-secondary flex size-full items-center justify-center py-1`}
-      >
-        <span>{children}</span>
-      </a>
-    </li>
-  );
-}
-
-export default function Navbar({ currentPath }: { currentPath: string }) {
-  const [isMobileNavShown, setIsMobileNavShown] = useState(false);
-
-  const mobileNavRef = useRef<HTMLDivElement>(null);
-
-  const hideMobileNav = () => {
-    if (mobileNavRef.current) mobileNavRef.current.style.display = "none";
-  };
+export default function Navbar({ currentPath }: NavbarProps) {
+  const [open, setOpen] = useState(false);
+  const isActive = (href: string) =>
+    href === "/" ? currentPath === "/" : currentPath.startsWith(href);
 
   useEffect(() => {
-    if (!mobileNavRef.current) return;
-
-    const keyframes = isMobileNavShown
-      ? [{ transform: "translate3d(0, 0, 0)" }]
-      : [{ transform: "translate3d(0, -100%, 0)" }];
-
-    const mobileNavAnim = mobileNavRef.current.animate(keyframes, {
-      duration: 300,
-      fill: "forwards",
-      easing: "ease-out",
-    });
-
-    if (!isMobileNavShown) {
-      mobileNavAnim.onfinish = hideMobileNav;
-    }
-
-    return () => {
-      mobileNavAnim.onfinish = null;
-      if (mobileNavRef.current) mobileNavRef.current.style.display = "";
-      mobileNavAnim.commitStyles();
-      mobileNavAnim.cancel();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
     };
-  }, [isMobileNavShown]);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const handleChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", handleChange);
+    return () => desktop.removeEventListener("change", handleChange);
+  }, []);
 
   return (
-    <>
-      <header
-        id="navbar"
-        className="fixed top-0 right-0 left-0 z-50 text-white"
-      >
-        <div className="bg-primary relative z-10">
-          <div className="p3d-container flex grow-0 items-center justify-between gap-12">
-            <a href="/" className="">
-              <img src={logo} className="h-12 w-auto py-2 xl:h-15" />
-            </a>
+    <header
+      id="navbar"
+      className="fixed inset-x-0 top-0 z-50 text-white"
+      data-navbar=""
+      data-nav-open={String(open)}
+    >
+      <div className="bg-primary relative z-10">
+        <div className="p3d-container flex items-center justify-between gap-12">
+          <a href="/" className="shrink-0" aria-label="P3D Project home">
+            <img
+              src={logo}
+              width="1532"
+              height="543"
+              alt="P3D Project"
+              className="h-12 w-auto py-2 xl:h-15"
+            />
+          </a>
 
-            {/* Desktop Nav */}
-            <nav className="hidden grow self-stretch md:block">
-              <ul className="flex size-full items-stretch justify-stretch text-lg lg:text-xl xl:text-2xl">
-                {NAV_LINKS.map((v, i) => (
-                  <DesktopNavItem
-                    key={`${i} ${v.name}`}
-                    href={v.href}
-                    active={currentPath === v.href}
+          <nav className="hidden grow self-stretch md:block" aria-label="Main">
+            <ul className="flex size-full items-stretch justify-stretch text-lg lg:text-xl xl:text-2xl">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href} className="grow">
+                  <a
+                    href={link.href}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={cn(
+                      "hover:text-secondary box-content flex size-full items-center justify-center transition-colors",
+                      isActive(link.href)
+                        ? "shadow-secondary shadow-[inset_0_-7px_0_0]"
+                        : "shadow-none",
+                    )}
                   >
-                    {v.name}
-                  </DesktopNavItem>
-                ))}
-              </ul>
-            </nav>
-
-            <a
-              href="https://discord.gg/CQnkc5gS6a"
-              target="_blank"
-              className="hover:text-secondary hidden grow-0 transition-colors md:block"
-            >
-              <Icon icon="discord" className="size-11" />
-            </a>
-
-            <button
-              className="cursor-pointer md:hidden"
-              onClick={() => setIsMobileNavShown(!isMobileNavShown)}
-            >
-              <Icon icon="menu" className="text-secondary size-10" />
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Nav */}
-        <div
-          ref={mobileNavRef}
-          style={{ transform: "translate3d(0, -100%, 0)" }}
-          className={clsx(
-            "bg-primary absolute right-0 left-0 max-h-dvh py-4 md:hidden",
-          )}
-        >
-          <nav>
-            <ul className="flex size-full flex-col items-stretch justify-stretch text-2xl">
-              {NAV_LINKS.map((v, i) => (
-                <MobileNavItem
-                  key={`${i} ${v.name}`}
-                  href={v.href}
-                  active={currentPath === v.href}
-                >
-                  {v.name}
-                </MobileNavItem>
+                    <span>{link.name}</span>
+                  </a>
+                </li>
               ))}
             </ul>
           </nav>
+
+          <a
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-secondary hidden shrink-0 transition-colors md:block"
+            aria-label="Join the P3D Project Discord"
+          >
+            <Icon icon="discord" className="size-11" />
+          </a>
+
+          <button
+            type="button"
+            className="group cursor-pointer p-1 md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            data-nav-toggle=""
+            onClick={() => setOpen((value) => !value)}
+          >
+            <Icon
+              icon="menu"
+              className="text-secondary size-10"
+            />
+          </button>
         </div>
-      </header>
-    </>
+      </div>
+
+      <div
+        id="mobile-nav"
+        className="mobile-nav bg-primary absolute inset-x-0 top-full max-h-[calc(100dvh-3.75rem)] overflow-y-auto shadow-lg md:hidden"
+        data-nav-panel=""
+      >
+        <nav aria-label="Mobile">
+          <ul className="flex flex-col items-stretch px-5 py-4 text-2xl">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={cn(
+                    "hover:text-secondary flex items-center justify-center py-2 transition-colors",
+                    isActive(link.href)
+                      ? "shadow-secondary shadow-[inset_7px_0_0_0]"
+                      : "",
+                  )}
+                  onClick={() => setOpen(false)}
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
+            <li className="pt-2">
+              <a
+                href={DISCORD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-secondary flex items-center justify-center gap-3 py-2 text-xl"
+                onClick={() => setOpen(false)}
+              >
+                <Icon icon="discord" className="size-8" />
+                Join the Discord
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
 }

@@ -1,74 +1,114 @@
 @import "tailwindcss";
 
+/*
+ * Typefaces
+ * - Noto Sans JP: display/headings. Subset to Latin + punctuation and kept as a
+ *   variable font (wght 100-900) so all heading weights are real, not synthetic.
+ * - MgOpen Cosmetica: body copy.
+ * - BM space: the pixel display face used for buttons and the hero headline.
+ * - Gothic 725 was never applied; it is intentionally gone.
+ */
 @font-face {
   font-family: "BM space";
-  src: url("../assets/fonts/BMspace.ttf");
+  src: url("../assets/fonts/BMspace.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-}
-
-@font-face {
-  font-family: "Gothic 725";
-  src: url("../assets/fonts/Gothic725.otf");
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Gothic 725";
-  src: url("../assets/fonts/Gothic725Black.otf");
-  font-weight: 900;
-  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "MgOpen Cosmetica";
-  src: url("../assets/fonts/MgOpenCosmeticaRegular.ttf");
+  src: url("../assets/fonts/MgOpenCosmeticaRegular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "MgOpen Cosmetica";
-  src: url("../assets/fonts/MgOpenCosmeticaBold.ttf");
+  src: url("../assets/fonts/MgOpenCosmeticaBold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "Noto Sans JP";
-  src: url("../assets/fonts/NotoSansJP.ttf");
+  src: url("../assets/fonts/NotoSansJP-subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 @theme {
   --font-sans:
-    "Gothic 725", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Noto Sans JP", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-serif:
     "MgOpen Cosmetica", ui-serif, Georgia, Cambria, "Times New Roman", Times,
     serif;
-
-  --font-noto-sans: "Noto Sans JP", sans-serif;
-  --font-bmspace: "BM space";
+  --font-noto-sans: "Noto Sans JP", ui-sans-serif, sans-serif;
+  --font-bmspace: "BM space", ui-sans-serif, sans-serif;
 
   --color-primary: #002c48;
   --color-secondary: #00ca69;
   --color-secondary-dark: #004528;
 
+  --color-navy-blue: #001b3d;
+  --color-dark-navy-blue: #000024;
+  --color-light-blue: #79ceff;
+  --color-alice-blue: #e6f0fa;
+  --color-emerald: #12a858;
+  --color-medium-green: #3baa45;
+  --color-neutral-gray: #d9d9d9;
+
   --breakpoint-2xl: initial;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
     font-family: var(--font-serif);
-    /* background-color: #002c48; */
-    color: var(--color-text-white);
+    color: var(--color-navy-blue);
+    background-color: #fff;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-emerald);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-secondary);
+    color: var(--color-dark-navy-blue);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
   a.hyperlink {
-    color: #00ca69;
+    color: var(--color-emerald);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 
     &:hover {
       text-decoration: underline;
@@ -88,6 +128,96 @@
   @apply pt-12 xl:pt-15;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Shared dot texture used by the home, about and download heroes. */
+@utility dot-bg {
+  background-image: url("../assets/dot_pattern.svg");
+  background-repeat: repeat;
+  background-size: 50px;
+
+  @variant md {
+    background-size: 60px;
+  }
+
+  @variant xl {
+    background-size: 86px;
+  }
+}
+
+/* Navbar mobile drawer */
+.mobile-nav {
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform 300ms ease-out,
+    visibility 300ms;
+}
+
+[data-navbar][data-nav-open="true"] .mobile-nav {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* About team grid */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "game web ux"
+    "graphics graphics graphics"
+    "music three video";
+  align-items: stretch;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1rem 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .team-grid {
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "game web ux three"
+      "graphics graphics music video";
+    column-gap: 2rem;
+    row-gap: 4rem;
+    padding: 1rem 0.5rem 1rem 0;
+  }
+}
+
+/* Team carousel panels */
+.team-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.team-panel[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Download gallery */
+.gallery-slide {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease-in-out;
+}
+
+.gallery-slide[data-active="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+[data-gallery-dot]:hover .gallery-dot {
+  background-color: #fff;
+}
+
+[data-gallery-dot][aria-pressed="true"] .gallery-dot {
+  background-color: var(--color-secondary);
 }

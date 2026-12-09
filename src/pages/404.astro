@@ -1,0 +1,38 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+---
+
+<Layout
+  title="Page not found"
+  description="This page is not part of Persona 3 Dual. Head back to the project homepage."
+>
+  <section class="dot-bg bg-alice-blue relative min-h-screen overflow-hidden">
+    <div
+      class="p3d-container flex min-h-screen flex-col items-center justify-center py-24 text-center"
+    >
+      <p
+        class="font-bmspace text-emerald text-[clamp(4rem,18vw,10rem)] leading-none"
+      >
+        404
+      </p>
+      <h1
+        class="font-noto-sans text-navy-blue mt-4 text-2xl font-extrabold md:text-4xl"
+      >
+        Page not found
+      </h1>
+      <p
+        class="text-navy-blue mt-4 max-w-[32rem] text-lg leading-relaxed md:text-xl"
+      >
+        This page is lost in the Dark Hour. The project is still here, though.
+      </p>
+      <div class="mt-8 flex w-full max-w-[32rem] flex-col gap-3 sm:flex-row">
+        <Button href="/" size="lg" class="w-full justify-center">Go Home</Button
+        >
+        <Button href="/download" size="lg" class="w-full justify-center">
+          Downloads
+        </Button>
+      </div>
+    </div>
+  </section>
+</Layout>

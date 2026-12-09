@@ -1,0 +1,52 @@
+---
+import { cn } from "../lib/cn";
+
+type ButtonSize = "sm" | "md" | "lg";
+
+interface Props {
+  href?: string;
+  target?: string;
+  rel?: string;
+  type?: "button" | "submit" | "reset";
+  size?: ButtonSize;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  target,
+  rel,
+  type = "button",
+  size = "md",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const sizeClass: Record<ButtonSize, string> = {
+  sm: "text-lg px-4 py-1.5",
+  md: "text-xl px-4 py-2",
+  lg: "text-2xl px-6 py-3",
+};
+
+const classes = cn(
+  "inline-flex cursor-pointer items-center justify-center bg-secondary text-center font-bmspace text-dark-navy-blue transition-colors duration-200 hover:bg-secondary-dark hover:text-white",
+  sizeClass[size],
+  className,
+);
+
+const external = target === "_blank";
+const safeRel = external ? (rel ?? "noopener noreferrer") : rel;
+---
+
+{
+  href ? (
+    <a href={href} target={target} rel={safeRel} class={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}

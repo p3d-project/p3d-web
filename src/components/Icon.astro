@@ -1,0 +1,23 @@
+---
+interface Props {
+  icon: string;
+  title?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { icon, title, class: className, ...rest } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 50 50"
+  fill="currentColor"
+  class={className}
+  role={title ? "img" : undefined}
+  aria-hidden={title ? undefined : "true"}
+  focusable="false"
+  {...rest}
+>
+  {title && <title>{title}</title>}
+  <use href={`#${icon}`}></use>
+</svg>

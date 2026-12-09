@@ -1,0 +1,37 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  align?: "center" | "left";
+  variant?: "home" | "page";
+  class?: string;
+}
+
+const {
+  title,
+  subtitle,
+  align = "center",
+  variant = "home",
+  class: className,
+} = Astro.props;
+
+const titleClass =
+  variant === "home"
+    ? "text-xl font-extrabold md:text-2xl lg:text-3xl"
+    : "text-[clamp(1.1875rem,2.5vw,1.75rem)] font-semibold";
+const subtitleClass =
+  variant === "home"
+    ? "text-base leading-5 md:text-lg md:leading-6 lg:text-xl"
+    : "text-[clamp(1rem,2vw,1.25rem)]";
+---
+
+<div
+  class:list={[
+    "flex flex-col gap-2 lg:gap-4",
+    align === "center" ? "text-center" : "text-left",
+    className,
+  ]}
+>
+  <h2 class:list={["font-noto-sans text-balance", titleClass]}>{title}</h2>
+  {subtitle && <p class:list={[subtitleClass]}>{subtitle}</p>}
+</div>
