@@ -1,0 +1,54 @@
+---
+import { getImage } from "astro:assets";
+import Button from "../Button.astro";
+import SectionHeading from "../SectionHeading.astro";
+import ProgressTimeline from "./ProgressTimeline.astro";
+import clocks from "../../assets/clocks_broken.webp";
+import { PROJECT_BOARD_URL, ROADMAP_URL } from "../../lib/values";
+
+const clockBackground = await getImage({
+  src: clocks,
+  width: 1800,
+  format: "webp",
+  quality: 72,
+});
+---
+
+<section
+  id="progress"
+  class="clock-bg flex flex-col gap-10 py-20 text-white lg:py-30"
+  style={`--clock-bg: url('${clockBackground.src}')`}
+>
+  <div class="p3d-container">
+    <SectionHeading
+      title="See the Progress"
+      subtitle="Check out our Roadmap & Current Tasks"
+    />
+  </div>
+
+  <div
+    class="p3d-container mx-auto flex max-w-162.5 gap-8 *:w-0 *:grow *:basis-0"
+  >
+    <Button href={ROADMAP_URL} target="_blank" class="sm:whitespace-nowrap"
+      >Roadmap</Button
+    >
+    <Button
+      href={PROJECT_BOARD_URL}
+      target="_blank"
+      class="sm:whitespace-nowrap">Project Board</Button
+    >
+  </div>
+
+  <ProgressTimeline />
+</section>
+
+<style>
+  .clock-bg {
+    background-color: rgba(0, 0, 0, 0.4);
+    background-blend-mode: multiply;
+    background-image: var(--clock-bg);
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat repeat;
+  }
+</style>

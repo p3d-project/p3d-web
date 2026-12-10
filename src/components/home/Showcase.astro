@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import SectionHeading from "../SectionHeading.astro";
+import showcase1 from "../../assets/showcase_1.webp";
+import showcase2 from "../../assets/showcase_2.webp";
+import showcase3 from "../../assets/showcase_3.webp";
+---
+
+<section
+  id="showcase"
+  class="p3d-container flex flex-col gap-4 py-10 text-white md:flex-row md:items-center md:gap-15 md:py-20"
+>
+  <SectionHeading
+    title="A fan favourite story, now on dual screens"
+    align="center"
+    class="md:basis-1/2 md:text-left"
+    subtitle="Take your favourite members of SEES with you wherever you go. Whether you're hanging out at Paulownia Mall or strategizing your next big fight in the control centre, the split-screen layout makes managing your team, checking the calendar, and organizing your Personas easier and more charming than ever."
+  />
+
+  <div
+    class="@container relative mx-auto my-10 aspect-385/288 w-full max-w-125 shrink-0 md:max-w-none md:flex-0 md:grow md:basis-1/2"
+  >
+    <Image
+      src={showcase1}
+      alt="Persona 3 Dual battle screen on dual screens"
+      width={showcase1.width}
+      height={showcase1.height}
+      format="webp"
+      quality={82}
+      loading="lazy"
+      decoding="async"
+      class="border-primary absolute right-0 h-auto w-[60cqi] border-[6px]"
+    />
+
+    <Image
+      src={showcase2}
+      alt="Persona 3 Dual title card"
+      width={showcase2.width}
+      height={showcase2.height}
+      format="webp"
+      quality={82}
+      loading="lazy"
+      decoding="async"
+      class="border-primary absolute left-0 h-auto w-[60cqi] translate-y-[25cqi] border-[6px]"
+    />
+
+    <Image
+      src={showcase3}
+      alt="Makoto Yuki portrait from Persona 3 Dual"
+      width={showcase3.width}
+      height={showcase3.height}
+      format="webp"
+      quality={82}
+      loading="lazy"
+      decoding="async"
+      class="border-primary absolute right-0 h-auto w-[50cqi] translate-x-[-3cqi] translate-y-[40cqi] border-[6px]"
+    />
+  </div>
+</section>

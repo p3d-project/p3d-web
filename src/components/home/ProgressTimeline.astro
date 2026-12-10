@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import { TIMELINE } from "../../lib/timeline";
+---
+
+<div
+  class="mx-auto flex max-w-162.5 flex-col gap-1 border-4 border-white bg-black/50 px-5 py-10"
+>
+  {
+    TIMELINE.map((item, index) => {
+      const reverse = index % 2 === 1;
+      return (
+        <Fragment>
+          <div class="flex items-center justify-center">
+            <div class="size-5 rounded-[50%] bg-white" />
+          </div>
+
+          <article class="grid grid-cols-[1fr_14px_1fr] gap-4">
+            <div
+              class:list={[
+                "mb-10 flex flex-col gap-2",
+                reverse && "order-last",
+              ]}
+            >
+              <h3
+                class:list={[
+                  "font-noto-sans text-2xl font-extrabold",
+                  !reverse && "text-right",
+                ]}
+              >
+                <time datetime={item.dateTime}>{item.date}</time>
+              </h3>
+              <p class:list={[!reverse && "text-right"]}>{item.description}</p>
+            </div>
+
+            <div class="bg-secondary-dark" />
+
+            <div class:list={["mb-10", reverse && "order-first"]}>
+              <Image
+                src={item.image}
+                alt={item.alt}
+                width={item.image.width}
+                height={item.image.height}
+                format="webp"
+                quality={82}
+                loading="lazy"
+                decoding="async"
+                class="border-primary aspect-260/191 w-full border-[6px]"
+              />
+            </div>
+          </article>
+        </Fragment>
+      );
+    })
+  }
+</div>

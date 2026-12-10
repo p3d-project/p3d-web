@@ -1,0 +1,119 @@
+---
+import { Image } from "astro:assets";
+import downloadNow from "../../assets/download_now.webp";
+import makotoPose from "../../assets/makoto_pose.webp";
+
+const rows = Array.from({ length: 6 }, (_, index) => index);
+const marks = Array.from({ length: 10 }, (_, index) => index);
+---
+
+<section
+  id="download-cta"
+  class="marquee relative overflow-hidden py-10 md:py-12 lg:py-14"
+>
+  <div class="relative">
+    <a href="/download" class="relative block">
+      <span class="sr-only">Download Persona 3 Dual</span>
+      {
+        rows.map(() => (
+          <div class="download-now-text" aria-hidden="true">
+            {marks.map(() => (
+              <img
+                src={downloadNow.src}
+                alt=""
+                width="500"
+                height="50"
+                class="h-[var(--marquee-h)] w-auto shrink-0"
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
+          </div>
+        ))
+      }
+    </a>
+
+    <Image
+      src={makotoPose}
+      alt=""
+      width={makotoPose.width}
+      height={makotoPose.height}
+      format="webp"
+      quality={88}
+      loading="lazy"
+      decoding="async"
+      class="pointer-events-none absolute top-0 bottom-0 left-[50%] h-full w-auto translate-x-[-30%] p-4"
+    />
+  </div>
+
+  <p class="text-center text-xs uppercase">
+    This project is not for profit and not affiliated with SEGA, ATLUS, or
+    Nintendo.
+  </p>
+</section>
+
+<style>
+  .marquee {
+    --marquee-h: 50px;
+    --marquee-gap: 20px;
+    --marquee-duration: 15s;
+  }
+
+  @media (min-width: 768px) {
+    .marquee {
+      --marquee-h: 72px;
+      --marquee-gap: 28px;
+      --marquee-duration: 21.6s;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .marquee {
+      --marquee-h: 90px;
+      --marquee-gap: 36px;
+      --marquee-duration: 27s;
+    }
+  }
+
+  .download-now-text {
+    display: flex;
+    width: max-content;
+    gap: var(--marquee-gap);
+    animation-duration: var(--marquee-duration);
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+
+    &:nth-child(odd) {
+      animation-name: download-now-scroll;
+    }
+
+    &:nth-child(even) {
+      animation-name: download-now-scroll-inverse;
+    }
+  }
+
+  @keyframes download-now-scroll {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(calc(-10% - 50%), 0, 0);
+    }
+  }
+
+  @keyframes download-now-scroll-inverse {
+    from {
+      transform: translate3d(calc(-10% - 50%), 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .download-now-text {
+      animation: none;
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+</style>

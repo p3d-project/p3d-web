@@ -1,0 +1,78 @@
+---
+import { Image } from "astro:assets";
+import SectionHeading from "../SectionHeading.astro";
+import tiktokCard from "../../assets/card_tiktok.webp";
+import xCard from "../../assets/card_x.webp";
+import redditCard from "../../assets/card_reddit.webp";
+import instagramCard from "../../assets/card_instagram.webp";
+import { SOCIAL_LINKS } from "../../lib/values";
+
+const [tiktok, x, reddit, instagram] = SOCIAL_LINKS;
+
+const cards = [
+  {
+    ...tiktok,
+    image: tiktokCard,
+    class:
+      "absolute left-0 w-fit translate-y-[15cqi] -rotate-8 transition-transform hover:scale-105 hover:rotate-0",
+  },
+  {
+    ...x,
+    image: xCard,
+    class:
+      "absolute left-[50%] w-fit translate-x-[-50%] transition-transform hover:scale-105 hover:rotate-0",
+  },
+  {
+    ...reddit,
+    image: redditCard,
+    class:
+      "absolute right-0 w-fit translate-y-[15cqi] rotate-8 transition-transform hover:scale-105 hover:rotate-0",
+  },
+  {
+    ...instagram,
+    image: instagramCard,
+    class:
+      "absolute left-[50%] w-fit translate-x-[-50%] translate-y-[53cqi] -rotate-8 transition-transform hover:scale-105 hover:rotate-0",
+  },
+] as const;
+---
+
+<section id="social-media" class="py-10 text-white md:py-20">
+  <div
+    class="p3d-container flex flex-col gap-4 text-white md:flex-row-reverse md:items-center md:gap-15"
+  >
+    <SectionHeading
+      title="Keep Updated"
+      align="center"
+      class="md:basis-1/2 md:text-left"
+      subtitle="Want to see how Tatsumi Port Island is coming to life? Catch our latest progress, tutorials, and music drops across all our channels. Want to have an inside look at development? Join the conversation on Discord to watch our major development updates!"
+    />
+
+    <div
+      class="@container relative mx-auto my-10 aspect-385/365 w-full max-w-125 shrink-0 md:max-w-none md:flex-0 md:grow md:basis-1/2"
+    >
+      {
+        cards.map((card) => (
+          <a
+            href={card.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={card.class}
+          >
+            <Image
+              src={card.image}
+              alt={`P3D Project on ${card.name}`}
+              width={400}
+              height={568}
+              format="webp"
+              quality={80}
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-[28cqi]"
+            />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

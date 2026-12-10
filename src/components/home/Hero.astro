@@ -1,0 +1,71 @@
+---
+import Button from "../Button.astro";
+import HeroDS from "../HeroDS.astro";
+---
+
+<section
+  id="hero"
+  class="relative isolate overflow-hidden lg:h-[620px] xl:h-[660px]"
+>
+  <div
+    class="dot-bg pointer-events-none absolute inset-y-0 right-0 -z-10 w-full md:w-[60%]"
+    aria-hidden="true"
+  >
+  </div>
+
+  {
+    /* One art instance. Mobile/tablet clips to the original 831-unit crop;
+      desktop shows the full 1663-unit ellipse, then continues its color to
+      the viewport edge. */
+  }
+  <div
+    class="pointer-events-none absolute inset-y-0 right-0 z-0 flex justify-end md:w-[60%] lg:left-1/2 lg:w-auto lg:justify-start"
+    aria-hidden="true"
+  >
+    <div
+      class="relative aspect-[831/1075] h-full w-auto shrink-0 overflow-hidden lg:aspect-[1663/1075] lg:overflow-visible"
+    >
+      <div class="bg-primary absolute inset-y-0 right-0 hidden w-[7%] lg:block">
+      </div>
+      <HeroDS
+        class="md:text-primary absolute inset-y-0 left-0 z-10 h-full w-auto text-[#79CEFF]"
+      />
+    </div>
+    <div class="bg-primary hidden h-full flex-1 lg:block"></div>
+  </div>
+
+  <div
+    class="p3d-container relative z-10 flex flex-col gap-10 py-10 md:gap-10 md:py-15 lg:absolute lg:inset-y-0 lg:left-1/2 lg:w-full lg:-translate-x-1/2 lg:justify-center lg:gap-20 lg:py-0"
+  >
+    <div class="flex flex-col gap-10">
+      <h1
+        class="font-bmspace text-[clamp(1.5rem,6vw,2rem)] leading-tight md:text-3xl lg:text-[clamp(2rem,3vw,3rem)]"
+      >
+        Introducing Persona 3 <span class="text-emerald">Dual</span>
+      </h1>
+
+      <p
+        class="max-w-[25rem] leading-5 md:text-xl md:leading-6 lg:text-2xl lg:leading-7"
+      >
+        Persona 3 Dual is a ground-up, open-source demake that reimagines the
+        beloved RPG for classic dual-screen hardware. Step back into 2009, and
+        master the Dark Hour, climb Tartarus, and live your high school life all
+        over again.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-2 md:w-75 lg:w-100">
+      <Button
+        href="/download"
+        size="lg"
+        class="w-full justify-center md:text-xl lg:p-6 lg:text-2xl"
+      >
+        Download Now!
+      </Button>
+      <p class="text-center text-[10px] uppercase">
+        This project is not for profit and not affiliated with SEGA, ATLUS, or
+        Nintendo.
+      </p>
+    </div>
+  </div>
+</section>
