@@ -28,12 +28,12 @@
   font-style: normal;
 }
 
-@font-face {
+/*@font-face {
   font-family: "MgOpen Cosmetica";
   src: url("../assets/fonts/MgOpenCosmeticaBold.ttf");
   font-weight: 700;
   font-style: normal;
-}
+}*/
 
 @font-face {
   font-family: "Noto Sans JP";
@@ -70,7 +70,7 @@
   body {
     font-family: var(--font-serif);
     /* background-color: #002c48; */
-    color: var(--color-text-white);
+    /* color: var(--color-text-white); */
   }
 }
 
@@ -94,6 +94,10 @@
 
 @utility p3d-navbar-pad {
   @apply pt-12 xl:pt-15;
+}
+
+@utility heading-outline {
+    -webkit-text-stroke: 1.5px var(--color-navy-blue);
 }
 
 html {
