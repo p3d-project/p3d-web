@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import Button from "../Button.astro";
+import rect6 from "../../assets/Rectangle_6.png";
+import type { Release } from "../../lib/releases";
+
+interface Props {
+  release: Release;
+  last?: boolean;
+}
+
+const { release, last = false } = Astro.props;
+---
+
+<article
+  class:list={[
+    "legacy-release grid gap-6 py-8 md:grid-cols-[minmax(0,1fr)_minmax(280px,400px)] md:grid-rows-[auto_auto] md:items-start md:gap-x-10 md:gap-y-6 lg:gap-x-14 lg:py-10",
+    !last && "border-navy-blue/10 border-b",
+  ]}
+>
+  <div class="md:col-start-1 md:row-start-1">
+    <div
+      class="flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
+    >
+      <h3
+        class="font-noto-sans text-navy-blue text-[clamp(1.1875rem,2vw,1.25rem)] font-semibold"
+      >
+        {release.version}
+      </h3>
+
+      <p
+        class="font-noto-sans text-navy-blue/80 text-[clamp(0.875rem,1.5vw,1rem)] font-semibold"
+      >
+        <time datetime={release.dateTime}>{release.date}</time>
+      </p>
+    </div>
+
+    <p
+      class="font-noto-sans text-navy-blue mt-4 max-w-[680px] text-[clamp(1rem,1.8vw,1.25rem)] leading-relaxed font-semibold"
+    >
+      {release.description}
+    </p>
+  </div>
+
+  <div
+    class="flex justify-center md:col-start-2 md:row-span-2 md:row-start-1 md:justify-end"
+  >
+    <Image
+      src={rect6}
+      alt=""
+      width={rect6.width}
+      height={rect6.height}
+      format="webp"
+      quality={82}
+      loading="lazy"
+      decoding="async"
+      class="w-full max-w-[410px] drop-shadow-[8px_8px_0_#3BAA45]"
+    />
+  </div>
+
+  <div
+    class="flex justify-center md:col-start-1 md:row-start-2 md:justify-start"
+  >
+    <Button
+      href={release.href}
+      target="_blank"
+      size="md"
+      class="w-full max-w-[410px] justify-center py-3 text-2xl sm:text-3xl lg:py-4"
+      aria-label={`Download Persona 3 Dual ${release.version}`}
+    >
+      Download
+    </Button>
+  </div>
+</article>

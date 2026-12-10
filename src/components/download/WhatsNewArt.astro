@@ -1,0 +1,119 @@
+---
+import { Image, getImage } from "astro:assets";
+import GalleryCarousel from "../react/GalleryCarousel";
+import glassSource from "../../assets/glass.png";
+import rect5 from "../../assets/Rectangle_5.png";
+import rect6 from "../../assets/Rectangle_6.png";
+import rect7 from "../../assets/Rectangle_7.png";
+
+const glass = await getImage({
+  src: glassSource,
+  width: 900,
+  format: "webp",
+  quality: 72,
+});
+
+const gallerySlides = await Promise.all(
+  [
+    {
+      image: rect7,
+      alt: "Makoto Yuki looking over his shoulder in a story scene",
+    },
+    {
+      image: rect5,
+      alt: "Makoto and a teammate exploring the Iwatodai Dorm",
+    },
+    {
+      image: rect6,
+      alt: "Persona 3 Dual title screen",
+    },
+  ].map(async ({ image, alt }) => {
+    const optimized = await getImage({
+      src: image,
+      width: image.width,
+      height: image.height,
+      format: "webp",
+      quality: 85,
+    });
+    return {
+      src: optimized.src,
+      alt,
+      width: optimized.attributes.width,
+      height: optimized.attributes.height,
+    };
+  }),
+);
+---
+
+{
+  /* Desktop: glass backdrop with three screenshots, aligned in the right column. */
+}
+<div
+  class="relative mx-auto hidden w-full max-w-[600px] lg:block"
+  aria-hidden="true"
+>
+  <img
+    src={glass.src}
+    alt=""
+    width={glass.attributes.width}
+    height={glass.attributes.height}
+    loading="lazy"
+    decoding="async"
+    class="relative z-0 w-full object-contain"
+  />
+
+  <Image
+    src={rect7}
+    alt=""
+    width={rect7.width}
+    height={rect7.height}
+    format="webp"
+    quality={82}
+    loading="lazy"
+    decoding="async"
+    class="absolute top-[8%] left-[2%] z-10 w-[46%]"
+  />
+  <Image
+    src={rect5}
+    alt=""
+    width={rect5.width}
+    height={rect5.height}
+    format="webp"
+    quality={82}
+    loading="lazy"
+    decoding="async"
+    class="absolute top-[8%] right-[2%] z-10 w-[46%]"
+  />
+  <Image
+    src={rect6}
+    alt=""
+    width={rect6.width}
+    height={rect6.height}
+    format="webp"
+    quality={82}
+    loading="lazy"
+    decoding="async"
+    class="absolute bottom-[2%] left-1/2 z-10 w-[46%] -translate-x-1/2"
+  />
+</div>
+
+{/* Mobile/tablet: glass backdrop with the screenshot carousel. */}
+<div class="flex w-full justify-center lg:hidden">
+  <div class="relative w-[min(360px,88vw)]">
+    <img
+      src={glass.src}
+      alt=""
+      width={glass.attributes.width}
+      height={glass.attributes.height}
+      loading="lazy"
+      decoding="async"
+      class="relative z-0 block h-auto w-full object-contain"
+    />
+
+    <div
+      class="absolute top-1/2 left-1/2 z-10 w-[min(250px,68vw)] -translate-x-1/2 -translate-y-1/2"
+    >
+      <GalleryCarousel client:visible slides={gallerySlides} />
+    </div>
+  </div>
+</div>

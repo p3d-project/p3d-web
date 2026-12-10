@@ -1,0 +1,77 @@
+---
+import SectionHeading from "../SectionHeading.astro";
+import { CHANGELOG, type ChangelogEntry } from "../../lib/changelog";
+import { CURRENT_RELEASE_URL } from "../../lib/values";
+
+const preview = CHANGELOG.slice(0, 8);
+const rest = CHANGELOG.slice(8);
+const itemClass =
+  "break-inside-avoid font-serif text-[clamp(0.95rem,1.4vw,1.05rem)] leading-snug text-navy-blue";
+const linkClass =
+  "font-noto-sans font-bold text-secondary-dark underline decoration-2 underline-offset-2 transition-colors hover:text-navy-blue";
+---
+
+<div class="max-w-2xl">
+  <SectionHeading title="What's New?" align="left" variant="page" />
+
+  <p
+    class="font-noto-sans text-navy-blue mt-4 text-[clamp(1rem,2vw,1.25rem)] font-semibold"
+  >
+    For specifics, check out our <a
+      href={CURRENT_RELEASE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={linkClass}>release notes!</a
+    >
+  </p>
+
+  <ul class="marker:text-secondary-dark mt-3 list-disc space-y-1 pl-5">
+    {
+      preview.map((item: ChangelogEntry) => (
+        <li class={itemClass}>
+          {item.text} (
+          <a
+            href={item.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={`${linkClass} text-[0.9em]`}
+            aria-label={`${item.label}: ${item.text}`}
+          >
+            {item.label}
+          </a>
+          )
+        </li>
+      ))
+    }
+  </ul>
+
+  <details class="group mt-5">
+    <summary
+      class="font-noto-sans text-secondary-dark marker:text-secondary-dark cursor-pointer text-[clamp(1rem,1.8vw,1.125rem)] font-semibold underline underline-offset-2"
+    >
+      Show all {CHANGELOG.length} changes
+    </summary>
+
+    <ul
+      class="marker:text-secondary-dark mt-4 list-disc space-y-1 pl-5 lg:columns-2 lg:gap-10"
+    >
+      {
+        rest.map((item: ChangelogEntry) => (
+          <li class={itemClass}>
+            {item.text} (
+            <a
+              href={item.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`${linkClass} text-[0.9em]`}
+              aria-label={`${item.label}: ${item.text}`}
+            >
+              {item.label}
+            </a>
+            )
+          </li>
+        ))
+      }
+    </ul>
+  </details>
+</div>

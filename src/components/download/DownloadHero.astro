@@ -1,0 +1,92 @@
+---
+import { Image } from "astro:assets";
+import Button from "../Button.astro";
+import dots from "../../assets/Dots.svg?url&no-inline";
+import makoto from "../../assets/makoto_standing1.png";
+import { CURRENT_RELEASE_URL } from "../../lib/values";
+---
+
+<section
+  aria-labelledby="downloads-title"
+  class="hero-section bg-alice-blue relative h-[600px] w-full overflow-hidden min-[500px]:h-[707px] md:h-[745px] lg:h-[766px] xl:h-[826px]"
+>
+  <div
+    class="pointer-events-none absolute inset-0 select-none"
+    aria-hidden="true"
+  >
+    <div
+      class="absolute inset-y-0 right-0 w-[120%] [background-size:100%_auto] bg-repeat md:w-[80%] lg:left-auto lg:w-[55%] lg:[background-size:946px_auto]"
+      style={`background-image: url('${dots}');`}
+    >
+    </div>
+
+    <div
+      class="absolute top-1/2 right-[-8%] h-[500px] w-auto translate-x-28 -translate-y-1/2 max-[359px]:translate-x-40 sm:right-[-6%] sm:h-[650px] md:right-[-8%] md:h-[700px] lg:right-[-5%] lg:h-[720px] lg:translate-x-0 xl:right-[-8%] xl:h-[760px]"
+    >
+      <Image
+        src={makoto}
+        alt=""
+        height={900}
+        format="webp"
+        quality={82}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="h-full w-auto object-contain"
+      />
+    </div>
+  </div>
+
+  <div
+    class="p3d-container relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between pt-20 pb-16 sm:pt-24 md:pt-28 lg:pt-24 lg:pb-32 xl:pt-28 xl:pb-40"
+  >
+    <div class="max-w-[480px] xl:max-w-[600px]">
+      <h1
+        id="downloads-title"
+        style="-webkit-text-stroke: 1.5px #001B3D;"
+        class="font-bmspace text-navy-blue mb-3 text-[clamp(1.5rem,5vw,55px)] leading-tight tracking-[-0.02em]"
+      >
+        Downloads
+      </h1>
+
+      <div class="mt-6 flex flex-col gap-5">
+        <div>
+          <p
+            class="font-noto-sans text-navy-blue text-[clamp(1rem,2.5vw,28px)] leading-snug font-semibold"
+          >
+            Next Minor Release (v2.1.0)
+          </p>
+          <p
+            class="text-navy-blue font-serif text-[clamp(0.9rem,1.8vw,20px)] font-bold"
+          >
+            <time datetime="2026-12-11">December 11th, 2026</time>
+          </p>
+        </div>
+
+        <div>
+          <p
+            class="font-noto-sans text-navy-blue text-[clamp(1rem,2.5vw,28px)] leading-snug font-semibold"
+          >
+            Next Major Release (v3.0.0)
+          </p>
+          <p
+            class="text-navy-blue font-serif text-[clamp(0.9rem,1.8vw,20px)] font-bold"
+          >
+            <time datetime="2027-07">July, 2027</time>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center lg:justify-end">
+      <Button
+        href={CURRENT_RELEASE_URL}
+        target="_blank"
+        size="lg"
+        class="w-full max-w-[900px] justify-center py-4 text-xl min-[360px]:text-2xl md:py-5 lg:text-3xl xl:py-6"
+      >
+        Download v2.0.0
+      </Button>
+    </div>
+  </div>
+</section>
