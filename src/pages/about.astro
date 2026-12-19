@@ -18,112 +18,98 @@ const glass = await getImage({
   title="About the Team"
   description="What unites us is simple: love for a lost game that never was. Meet the team building Persona 3 Dual from the ground up."
 >
-  <section
-    id="index"
-    class="bg-alice-blue relative min-h-screen w-full overflow-hidden"
-  >
-    <div
-      class="pointer-events-none absolute inset-0 select-none"
-      aria-hidden="true"
+  <div class="p3d-navbar-pad">
+    <section
+      id="hero"
+      class="bg-alice-blue relative w-full overflow-hidden lg:h-[620px] xl:h-[660px]"
     >
-      <div class="dot-bg absolute inset-0 lg:left-[43%]"></div>
-
       <div
-        class="bg-light-blue absolute top-1/2 right-0 hidden h-[83.516vw] w-[44.762vw] translate-x-[25%] -translate-y-1/2 overflow-hidden rounded-[50%] lg:block"
+        class="pointer-events-none absolute inset-0 select-none"
+        aria-hidden="true"
       >
-        <img
-          src={glass.src}
-          alt=""
-          width={glass.attributes.width}
-          height={glass.attributes.height}
-          loading="lazy"
-          decoding="async"
-          class="absolute inset-0 h-full w-full object-cover opacity-15"
-        />
-      </div>
-    </div>
+        <div class="dot-bg absolute inset-0 lg:left-[43%]"></div>
 
-    <div
-      class="about-hero-grid p3d-container relative z-10 grid min-h-screen w-full grid-cols-1 pt-16 lg:grid-cols-12"
-    >
+        <div class="absolute inset-0 mx-auto hidden max-w-7xl lg:block">
+          <div
+            class="bg-light-blue absolute top-1/2 right-[-7rem] h-[53.35rem] w-[28.6rem] translate-x-1/4 -translate-y-1/2 overflow-hidden rounded-[50%] xl:right-[-15rem] xl:h-[74.6rem] xl:w-[40rem]"
+          >
+            <img
+              src={glass.src}
+              alt=""
+              width={glass.attributes.width}
+              height={glass.attributes.height}
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover opacity-15"
+            />
+          </div>
+        </div>
+      </div>
+
       <div
-        class="relative isolate flex flex-col items-center justify-start self-start pt-6 pr-0 pb-4 text-center sm:pt-10 sm:pb-6 lg:col-span-5 lg:items-start lg:justify-center lg:self-stretch lg:pt-0 lg:pr-4 lg:pb-0 lg:text-left"
+        class="p3d-container relative z-10 grid w-full grid-cols-1 pt-4 lg:h-full lg:grid-cols-12 lg:pt-0"
       >
         <div
-          class="about-mobile-glass bg-light-blue pointer-events-none absolute bottom-0 left-1/2 z-0 block max-w-none -translate-x-1/2 overflow-hidden rounded-[50%] select-none lg:hidden"
-          aria-hidden="true"
+          class="relative isolate flex flex-col items-center justify-start self-start pt-6 pr-0 pb-4 text-center sm:pt-10 sm:pb-6 lg:col-span-5 lg:items-start lg:justify-center lg:self-stretch lg:pt-0 lg:pr-4 lg:pb-0 lg:text-left"
         >
-          <img
-            src={glass.src}
-            alt=""
-            width={glass.attributes.width}
-            height={glass.attributes.height}
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 h-full w-full object-cover opacity-15"
-          />
+          <div
+            class="bg-light-blue pointer-events-none absolute bottom-0 left-1/2 z-0 block h-[834px] w-[1240px] max-w-none -translate-x-1/2 overflow-hidden rounded-[50%] select-none lg:hidden"
+            aria-hidden="true"
+          >
+            <img
+              src={glass.src}
+              alt=""
+              width={glass.attributes.width}
+              height={glass.attributes.height}
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover opacity-15"
+            />
+          </div>
+
+          <div class="relative z-10 flex flex-col items-center lg:items-start">
+            <h1
+              style="-webkit-text-stroke: 1.5px var(--color-navy-blue);"
+              class="font-bmspace text-navy-blue relative z-10 mb-3 text-[45px] leading-tight tracking-[-0.02em] sm:text-5xl lg:mb-5 lg:text-6xl xl:mb-6 xl:text-[64px]"
+            >
+              About Us
+            </h1>
+
+            <p
+              class="font-noto-sans text-navy-blue relative z-10 max-w-[440px] px-2 text-[19px] leading-snug font-semibold sm:px-0 sm:text-xl lg:max-w-[30rem] lg:px-0 lg:text-2xl xl:max-w-[32rem] xl:text-[28px]"
+            >
+              What unites us is simple: love for a lost game that never was. P3D
+              isn’t simply us asking “what if”, but forging a tailored
+              experience from the ground-up.
+            </p>
+
+            <a
+              href="#team"
+              class="group relative z-10 mt-3 inline-flex cursor-pointer flex-col items-center gap-1.5 border-0 bg-transparent p-0 sm:mt-5 sm:gap-2 lg:mt-8 lg:flex-row lg:gap-3"
+            >
+              <span
+                class="font-noto-sans text-dark-navy-blue order-1 text-2xl leading-tight font-extrabold lg:order-2 lg:w-[8rem] lg:text-3xl"
+              >
+                Explore teams
+              </span>
+              <div
+                class="text-dark-navy-blue order-2 flex-shrink-0 transition-transform duration-300 ease-in-out group-hover:translate-y-2 lg:order-1"
+              >
+                <ArrowIcon class="h-16 w-auto sm:h-[70px] lg:h-20" />
+              </div>
+            </a>
+          </div>
         </div>
 
-        <div class="relative z-10 flex flex-col items-center lg:items-start">
-          <h1
-            style="-webkit-text-stroke: 1.5px #001B3D;"
-            class="font-bmspace text-navy-blue relative z-10 mb-3 text-[45px] leading-tight tracking-[-0.02em] sm:text-5xl lg:mb-[1.758vw] lg:text-[4.029vw]"
-          >
-            About Us
-          </h1>
-
-          <p
-            class="font-noto-sans text-navy-blue relative z-10 max-w-[440px] px-2 text-[19px] leading-snug font-semibold sm:px-0 sm:text-xl lg:max-w-[32.234vw] lg:px-0 lg:text-[2.059vw]"
-          >
-            What unites us is simple: love for a lost game that never was. P3D
-            isn’t simply us asking “what if”, but forging a tailored experience
-            from the ground-up.
-          </p>
-
-          <a
-            href="#team"
-            class="group relative z-10 mt-3 inline-flex cursor-pointer flex-col items-center gap-1.5 border-0 bg-transparent p-0 sm:mt-5 sm:gap-2 lg:mt-[3.516vw] lg:flex-row lg:gap-[0.073vw]"
-          >
-            <span
-              class="font-noto-sans text-dark-navy-blue order-1 text-[6.47vw] leading-tight font-extrabold sm:text-[3.13vw] lg:order-2 lg:w-[11.93vw] lg:text-[1.83vw]"
-            >
-              Explore teams
-            </span>
-            <div
-              class="text-dark-navy-blue order-2 flex-shrink-0 transition-transform duration-300 ease-in-out group-hover:translate-y-2 lg:order-1"
-            >
-              <ArrowIcon
-                class="h-[16.92vw] w-auto sm:h-[9.11vw] lg:h-[8.7vw]"
-              />
-            </div>
-          </a>
+        <div
+          class="relative flex h-full w-full items-center justify-center pt-10 pb-16 lg:col-span-7 lg:justify-end lg:py-0 lg:pl-12"
+        >
+          <h2 class="sr-only">The teams</h2>
+          <TeamGrid client:load />
         </div>
       </div>
-
-      <div
-        class="relative flex h-full w-full items-center justify-center pt-10 pb-16 lg:col-span-7 lg:justify-end lg:py-0 lg:pl-12"
-      >
-        <h2 class="sr-only">The teams</h2>
-        <TeamGrid client:load />
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <TeamCarousel client:load />
 </Layout>
-
-<style>
-  /* Keep the 100% desktop container reference, then scale it with zoomed-out viewports. */
-  @media (min-width: 1536px) {
-    .about-hero-grid {
-      max-width: 80vw;
-    }
-  }
-
-  /* Scale the mobile glass to the 402px-wide reference without CSS unit division. */
-  .about-mobile-glass {
-    width: 318.408vw;
-    height: 213.93vw;
-    top: auto;
-  }
-</style>

@@ -14,7 +14,7 @@ const { release, last = false } = Astro.props;
 
 <article
   class:list={[
-    "legacy-release grid gap-6 py-8 md:grid-cols-[minmax(0,1fr)_minmax(280px,400px)] md:grid-rows-[auto_auto] md:items-start md:gap-x-10 md:gap-y-6 lg:gap-x-14 lg:py-10",
+    "grid gap-6 py-8 md:grid-cols-[minmax(0,1fr)_minmax(280px,400px)] md:grid-rows-[auto_auto] md:items-start md:gap-x-10 md:gap-y-6 lg:gap-x-14 lg:py-10",
     !last && "border-navy-blue/10 border-b",
   ]}
 >
@@ -54,7 +54,7 @@ const { release, last = false } = Astro.props;
       quality={82}
       loading="lazy"
       decoding="async"
-      class="w-full max-w-[410px] drop-shadow-[8px_8px_0_#3BAA45]"
+      class="w-full max-w-[410px] drop-shadow-[8px_8px_0_var(--color-medium-green)]"
     />
   </div>
 

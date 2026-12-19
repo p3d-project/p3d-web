@@ -1,5 +1,5 @@
+import { TEAM_SELECTED_EVENT, TEAMS } from "../../lib/teams";
 import TeamCard from "./TeamCard";
-import { TEAMS, TEAM_SELECTED_EVENT } from "../../lib/teams";
 
 export default function TeamGrid() {
   const handleTeamSelect = (teamId: string) => {

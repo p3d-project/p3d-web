@@ -4,8 +4,13 @@ import { silhouetteSrc, TEAM_SELECTED_EVENT, TEAMS } from "../../lib/teams";
 
 const COG_VIEWBOX = 3400;
 const DESC_CIRCLE_PCT = (748 / COG_VIEWBOX) * 100;
+// Internal gear pieces were designed against the original 216.15vw-wide
+// desktop stage. Keep them proportional to the fixed stage at each breakpoint.
+const DESKTOP_STAGE_WIDTH = 216.15;
 
 const pct = (value: number) => `${((value / COG_VIEWBOX) * 100).toFixed(3)}%`;
+const stageCqw = (referenceVw: number) =>
+  `${((referenceVw / DESKTOP_STAGE_WIDTH) * 100).toFixed(3)}cqw`;
 
 const MOBILE = {
   descCenter: { x: 1398.6, y: 711.7 },
@@ -52,8 +57,8 @@ const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const MOBILE_TITLE_STYLE = {
-  WebkitTextStroke: "5px #79CEFF",
-  color: "#002C48",
+  WebkitTextStroke: "5px var(--color-light-blue)",
+  color: "var(--color-primary)",
   paintOrder: "stroke fill",
 } as CSSProperties;
 
@@ -447,31 +452,31 @@ export default function TeamCarousel() {
           href="https://docs.p3dual.com/guides/team-application/"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-secondary font-bmspace text-dark-navy-blue hover:bg-secondary-dark inline-flex w-full cursor-pointer items-center justify-center px-6 py-3 py-5 text-center text-2xl text-4xl transition-colors duration-200 hover:text-white lg:py-[1.465vw] lg:text-[2.637vw]"
+          className="bg-secondary font-bmspace text-dark-navy-blue hover:bg-secondary-dark inline-flex w-full cursor-pointer items-center justify-center px-6 py-4 text-center text-2xl transition-colors duration-200 hover:text-white md:py-5 lg:text-3xl xl:py-6"
         >
           Join Now!
         </a>
       </div>
 
       <div
-        className="relative mt-[7.96vw] flex min-h-[154.23vw] w-full flex-col items-center overflow-hidden pt-[5.97vw] pb-[7.96vw] md:mt-[2.5vw] md:min-h-[59.9vw] md:pt-[2.5vw] md:pb-[10vw]"
+        className="relative mt-8 flex h-[600px] w-full flex-col items-center overflow-hidden pt-5 md:mt-6 md:h-[529px] lg:h-[705px] xl:h-[880px]"
         data-team-carousel=""
       >
-        <div className="p3d-container relative z-10 my-[1.99vw] flex w-full items-center justify-between md:mt-[0.83vw] md:mb-[52.08vw]">
+        <div className="p3d-container relative z-10 mt-2 flex w-full items-center justify-between md:mt-1.5">
           <button
             type="button"
             data-team-prev=""
             disabled={animating}
             onClick={handlePrev}
             aria-label={`Go to ${prevTeam.name}`}
-            className="group inline-flex cursor-pointer items-center gap-[1.99vw] bg-transparent transition-all duration-300 hover:-translate-x-2 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-[1.56vw] md:gap-[0.625vw]"
+            className="group inline-flex cursor-pointer items-center gap-2 bg-transparent transition-all duration-300 hover:-translate-x-2 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-3 md:gap-2.5"
           >
-            <div className="text-secondary h-[7.96vw] w-[7.96vw] rotate-90 transition-transform duration-300 group-hover:scale-115 sm:h-[6.25vw] sm:w-[6.25vw] md:h-[2.5vw] md:w-[2.5vw]">
+            <div className="text-secondary size-7 rotate-90 transition-transform duration-300 group-hover:scale-115 sm:size-8">
               <ArrowIcon className="h-full w-full" />
             </div>
             <span
               data-team-prev-label=""
-              className="font-noto-sans text-secondary inline-block text-[3.98vw] font-bold sm:text-[3.13vw] md:text-[1.25vw]"
+              className="font-noto-sans text-secondary inline-block text-base font-bold sm:text-lg"
             >
               {prevTeam.name}
             </span>
@@ -483,25 +488,25 @@ export default function TeamCarousel() {
             disabled={animating}
             onClick={handleNext}
             aria-label={`Go to ${nextTeam.name}`}
-            className="group inline-flex cursor-pointer items-center gap-[1.99vw] bg-transparent transition-all duration-300 hover:translate-x-2 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-[1.56vw] md:gap-[0.625vw]"
+            className="group inline-flex cursor-pointer items-center gap-2 bg-transparent transition-all duration-300 hover:translate-x-2 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-3 md:gap-2.5"
           >
             <span
               data-team-next-label=""
-              className="font-noto-sans text-secondary inline-block text-[3.98vw] font-bold sm:text-[3.13vw] md:text-[1.25vw]"
+              className="font-noto-sans text-secondary inline-block text-base font-bold sm:text-lg"
             >
               {nextTeam.name}
             </span>
-            <div className="text-secondary h-[7.96vw] w-[7.96vw] -rotate-90 transition-transform duration-300 group-hover:scale-115 sm:h-[6.25vw] sm:w-[6.25vw] md:h-[2.5vw] md:w-[2.5vw]">
+            <div className="text-secondary size-7 -rotate-90 transition-transform duration-300 group-hover:scale-115 sm:size-8">
               <ArrowIcon className="h-full w-full" />
             </div>
           </button>
         </div>
 
-        <div className="pointer-events-none relative z-10 mt-[2.6vw] mb-[2.08vw] flex w-full justify-center md:hidden">
+        <div className="pointer-events-none relative z-10 mt-4 mb-2 flex w-full justify-center md:hidden">
           <p
             ref={titleRef}
             data-team-title=""
-            className="font-noto-sans text-[clamp(2.5rem,12vw,4.0625rem)] font-black tracking-[0.07em] whitespace-nowrap uppercase"
+            className="font-noto-sans text-5xl font-black tracking-[0.07em] whitespace-nowrap uppercase"
             style={MOBILE_TITLE_STYLE}
           >
             {currentTeam.name}
@@ -513,7 +518,7 @@ export default function TeamCarousel() {
         </p>
 
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div className="absolute -bottom-[221.35vw] left-1/2 mb-[4.17vw] h-[319.01vw] w-[319.01vw] -translate-x-1/2 md:top-[calc(157%+1px)] md:right-0 md:mb-[1.67vw] md:h-[216.15vw] md:w-[216.15vw] md:translate-x-[-34%] md:-translate-y-1/2">
+          <div className="@container absolute -bottom-[863px] left-1/2 mb-4 h-[1244px] w-[1244px] -translate-x-1/2 md:top-[calc(157%+1px)] md:bottom-auto md:mb-0 md:h-[1660px] md:w-[1660px] md:-translate-x-[34%] md:-translate-y-1/2 lg:h-[2213px] lg:w-[2213px] xl:h-[2767px] xl:w-[2767px]">
             <div className="relative h-full w-full rotate-[17deg] md:rotate-0">
               <div
                 ref={cogRef}
@@ -560,7 +565,10 @@ export default function TeamCarousel() {
                     >
                       <svg
                         viewBox="0 -45 800 190"
-                        className="h-[105px] w-[min(70vw,600px)] md:h-[8.33vw] md:w-[40.625vw]"
+                        style={{
+                          width: stageCqw(40.625),
+                          height: stageCqw(8.33),
+                        }}
                         aria-hidden="true"
                       >
                         <defs>
@@ -571,13 +579,13 @@ export default function TeamCarousel() {
                           />
                         </defs>
                         <text
-                          fill="#002C48"
-                          stroke="#79CEFF"
                           strokeWidth="8"
                           strokeLinejoin="round"
                           strokeLinecap="round"
                           style={
                             {
+                              fill: "var(--color-primary)",
+                              stroke: "var(--color-light-blue)",
                               fontFamily: "var(--font-noto-sans)",
                               fontWeight: 900,
                               fontSize: "114px",
@@ -615,13 +623,18 @@ export default function TeamCarousel() {
                             decoding="async"
                             className="relative z-10 w-auto object-contain"
                             style={{
-                              height: `${((sil.heightDesktop * (sil.carousel?.scale ?? 2.2)) / 19.2).toFixed(3)}vw`,
-                              transform: `translateX(${((sil.carousel?.x ?? -75) / 19.2).toFixed(3)}vw)`,
-                              marginRight: `${
+                              height: stageCqw(
+                                (sil.heightDesktop *
+                                  (sil.carousel?.scale ?? 2.2)) /
+                                  19.2,
+                              ),
+                              transform: `translateX(${stageCqw((sil.carousel?.x ?? -75) / 19.2)})`,
+                              marginRight:
                                 silIndex === team.silhouettesBlue.length - 1
                                   ? 0
-                                  : marginFor(team.silhouettesBlue.length)
-                              }vw`,
+                                  : stageCqw(
+                                      marginFor(team.silhouettesBlue.length),
+                                    ),
                             }}
                           />
                         ))}
@@ -643,7 +656,7 @@ export default function TeamCarousel() {
                       <div className="flex h-full w-full items-center justify-center text-center font-serif text-black">
                         <p
                           className="max-h-full max-w-full min-w-0 leading-[1.2] text-balance break-words"
-                          style={{ fontSize: "clamp(10px, 3.4vw, 15px)" }}
+                          style={{ fontSize: "clamp(10px, 1.066cqw, 15px)" }}
                         >
                           {team.description}
                         </p>
@@ -661,7 +674,10 @@ export default function TeamCarousel() {
                       }}
                     >
                       <div className="flex h-full w-full items-center justify-center text-center font-serif text-black">
-                        <p className="text-[2.344vw] leading-[1.2]">
+                        <p
+                          className="leading-[1.2]"
+                          style={{ fontSize: stageCqw(2.344) }}
+                        >
                           {team.description}
                         </p>
                       </div>

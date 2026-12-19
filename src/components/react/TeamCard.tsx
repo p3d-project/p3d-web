@@ -16,7 +16,7 @@ export default function TeamCard({ team, onSelect }: Props) {
       className="group mx-auto flex h-full w-full min-w-0 origin-center scale-75 flex-col items-center justify-between border-0 bg-transparent p-0 text-center transition-transform duration-200 select-none sm:scale-100"
       style={{ gridArea: team.area }}
     >
-      <h3 className="font-noto-sans text-dark-navy-blue mb-2 w-full px-1 text-base font-black break-words whitespace-normal transition-transform duration-200 group-hover:scale-105 sm:text-lg lg:text-[1.25vw]">
+      <h3 className="font-noto-sans text-dark-navy-blue mb-2 w-full px-1 text-base font-black break-words whitespace-normal transition-transform duration-200 group-hover:scale-105 sm:text-lg lg:text-lg xl:text-2xl">
         {team.name}
       </h3>
 
@@ -28,11 +28,12 @@ export default function TeamCard({ team, onSelect }: Props) {
             alt={sil.alt}
             loading="eager"
             decoding="async"
-            className="h-[var(--h-md)] w-auto max-w-full object-contain object-bottom transition-transform duration-200 group-hover:scale-105 lg:h-[var(--h-lg)]"
+            className="h-[var(--h-md)] w-auto max-w-full object-contain object-bottom transition-transform duration-200 group-hover:scale-105 lg:h-[var(--h-lg)] xl:h-[var(--h-xl)]"
             style={
               {
                 "--h-md": `${sil.heightMobile}px`,
-                "--h-lg": `${((sil.heightDesktop * 1.08) / 19.2).toFixed(3)}vw`,
+                "--h-lg": `${Math.round(sil.heightDesktop * 0.65)}px`,
+                "--h-xl": `${Math.round(sil.heightDesktop * 0.82)}px`,
               } as CSSProperties
             }
           />

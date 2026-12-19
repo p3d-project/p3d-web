@@ -14,8 +14,6 @@ export const SOCIAL_LINKS = [
   { name: "Instagram", href: "https://www.instagram.com/thep3dproject/" },
 ] as const;
 
-export const RELEASES_URL =
-  "https://github.com/p3d-project/persona-3-dual/releases";
 export const CURRENT_RELEASE_URL =
   "https://github.com/p3d-project/persona-3-dual/releases/tag/v2.0.0";
 export const ROADMAP_URL =

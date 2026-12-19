@@ -1,19 +1,16 @@
 ---
 import BigChevron from "../../assets/big_chevron.svg";
 import Icon from "../Icon.astro";
+import SectionHeading from "../SectionHeading.astro";
 import { DISCORD_URL } from "../../lib/values";
 ---
 
 <section id="join-the-team" class="flex flex-col gap-8 py-20">
-  <div class="p3d-container flex flex-col gap-2 lg:gap-4">
-    <h2
-      class="font-noto-sans text-center text-xl font-extrabold md:text-2xl lg:text-3xl"
-    >
-      Join the Team!
-    </h2>
-    <p class="text-center leading-5 md:text-lg md:leading-6 lg:text-xl">
-      Help contribute to making this project a reality!
-    </p>
+  <div class="p3d-container">
+    <SectionHeading
+      title="Join the Team!"
+      subtitle="Help contribute to making this project a reality!"
+    />
   </div>
 
   <a

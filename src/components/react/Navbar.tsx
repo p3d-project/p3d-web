@@ -3,7 +3,7 @@ import logo from "../../assets/logo.svg?no-inline";
 import { cn } from "../../lib/cn";
 import { DISCORD_URL, NAV_LINKS } from "../../lib/values";
 
-interface NavbarProps {
+interface Props {
   currentPath: string;
 }
 
@@ -21,7 +21,7 @@ function Icon({ icon, className }: { icon: string; className?: string }) {
   );
 }
 
-export default function Navbar({ currentPath }: NavbarProps) {
+export default function Navbar({ currentPath }: Props) {
   const [open, setOpen] = useState(false);
   const isActive = (href: string) =>
     href === "/" ? currentPath === "/" : currentPath.startsWith(href);
@@ -102,10 +102,7 @@ export default function Navbar({ currentPath }: NavbarProps) {
             data-nav-toggle=""
             onClick={() => setOpen((value) => !value)}
           >
-            <Icon
-              icon="menu"
-              className="text-secondary size-10"
-            />
+            <Icon icon="menu" className="text-secondary size-10" />
           </button>
         </div>
       </div>

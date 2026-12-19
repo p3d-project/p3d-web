@@ -30,7 +30,7 @@ export interface Silhouette {
   alt: string;
   /** Pixel height used by the team grid below the lg breakpoint. */
   heightMobile: number;
-  /** Pixel height used by the team grid at lg and up (converted to vw). */
+  /** Desktop design height used by the team grid and carousel. */
   heightDesktop: number;
   /** Carousel-only scale and horizontal offset, in the old 1920px reference unit. */
   carousel?: { scale: number; x: number };
