@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import Button from "../Button.astro";
-import dots from "../../assets/Dots.svg?url&no-inline";
 import makoto from "../../assets/makoto_standing1.png";
 import { CURRENT_RELEASE_URL } from "../../lib/values";
 ---
@@ -16,8 +15,7 @@ import { CURRENT_RELEASE_URL } from "../../lib/values";
     aria-hidden="true"
   >
     <div
-      class="absolute inset-y-0 right-0 w-[120%] [background-size:100%_auto] bg-repeat md:w-[80%] lg:left-auto lg:w-[55%] lg:[background-size:946px_auto]"
-      style={`background-image: url('${dots}');`}
+      class="dot-bg absolute inset-y-0 right-0 w-[120%] md:w-[80%] lg:w-[55%]"
     >
     </div>
 
